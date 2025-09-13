@@ -49,7 +49,6 @@ body
 /* Menu icon styles */
 .menu-icon {
   display: flex;
-  position: fixed;
   top: 10px;
   left: 10px;
   z-index: 45; /* Ensure it's above other content */
