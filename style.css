@@ -27,11 +27,12 @@ body
   align-items: center;
   padding: 10px 20px;
   background: var(--color-bg);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  width: 100%;
   z-index: 10;
 }
-
 .nav-links {
   list-style: none;
   display: flex;
@@ -243,7 +244,7 @@ body {
 }
 
 .gallery-item img {
-    border-radius: 10px;
+    border-radius: 0px;
     position: absolute;
     top: 0;
     left: 0;
