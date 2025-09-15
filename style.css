@@ -327,7 +327,7 @@ body {
 .lightbox .next:hover {
     color: #bbb;
 }
-/* Hover info (desktop) */
+/* Hover/tap info overlay */
 .gallery-item .info {
     position: absolute;
     bottom: 0;
@@ -348,8 +348,10 @@ body {
 .gallery-item:hover .info {
     opacity: 1;
 }
-.gallery-item:hover img {
-    transform: scale(1.0);
+
+/* Mobile/Click toggle */
+.gallery-item.show-info .info {
+    opacity: 1;
 }
 
 
