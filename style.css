@@ -335,7 +335,7 @@ body {
     width: 100%;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
-    text-align: center;
+    text-align: left;
     padding: 10px;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -349,7 +349,7 @@ body {
     opacity: 1;
 }
 .gallery-item:hover img {
-    transform: scale(1.05);
+    transform: scale(1.0);
 }
 
 /* Mobile tap = .show-info class */
