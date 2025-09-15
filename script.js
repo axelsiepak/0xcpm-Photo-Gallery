@@ -7,9 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-document.addEventListener("touchstart", function() {}, true);
-
-// ===== Lightbox =====
 const gallery = document.querySelector('.gallery');
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
@@ -19,6 +16,10 @@ const nextBtn = document.getElementById('next');
 
 let currentIndex;
 const images = Array.from(gallery.querySelectorAll('img'));
+
+// Track click state for each image
+let lastClickedIndex = null;
+let clickTimeout = null;
 
 function openLightbox(index) {
   currentIndex = index;
@@ -40,28 +41,24 @@ function showNext() {
   lightboxImg.src = images[currentIndex].src;
 }
 
-// === Long press detection for mobile ===
 images.forEach((img, index) => {
-  let pressTimer;
-
-  // Start timer on touch
-  img.addEventListener('touchstart', (e) => {
-    pressTimer = setTimeout(() => {
+  img.addEventListener('click', () => {
+    // If same image is clicked twice in a row → open lightbox
+    if (lastClickedIndex === index) {
       openLightbox(index);
-    }, 200); // hold for 600ms
-  });
+      lastClickedIndex = null; // reset
+      clearTimeout(clickTimeout);
+    } else {
+      // First click: just show info (CSS handles hover/toggle)
+      lastClickedIndex = index;
 
-  // Cancel if released early
-  img.addEventListener('touchend', () => {
-    clearTimeout(pressTimer);
+      // Reset if no second click within 2 seconds
+      clearTimeout(clickTimeout);
+      clickTimeout = setTimeout(() => {
+        lastClickedIndex = null;
+      }, 2000);
+    }
   });
-
-  img.addEventListener('touchmove', () => {
-    clearTimeout(pressTimer); // cancel if finger moves
-  });
-
-  // Optional: desktop users still use double click
-  img.addEventListener('dblclick', () => openLightbox(index));
 });
 
 closeBtn.addEventListener('click', closeLightbox);
@@ -76,11 +73,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Close when clicking outside the image
-lightbox.addEventListener('click', function (e) {
+lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) {
-    lightbox.style.display = 'none';
+    closeLightbox();
     lightboxImg.src = '';
   }
 });
-
