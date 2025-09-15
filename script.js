@@ -48,7 +48,7 @@ images.forEach((img, index) => {
   img.addEventListener('touchstart', (e) => {
     pressTimer = setTimeout(() => {
       openLightbox(index);
-    }, 600); // hold for 600ms
+    }, 200); // hold for 600ms
   });
 
   // Cancel if released early
