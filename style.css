@@ -286,7 +286,7 @@ body {
     position: absolute;
     top: 30px;
     right: 35px;
-    color: #f1f1f1;
+    color: transparent;
     font-size: 40px;
     font-weight: bold;
     transition: 0.3s;
@@ -295,7 +295,7 @@ body {
 
 .lightbox .close:hover,
 .lightbox .close:focus {
-    color: #bbb;
+    color: transparent;
     text-decoration: none;
     cursor: pointer;
 }
