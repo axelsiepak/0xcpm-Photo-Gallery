@@ -40,8 +40,27 @@ function showNext() {
   lightboxImg.src = images[currentIndex].src;
 }
 
-// === Important change: use dblclick instead of click ===
+// === Long press detection for mobile ===
 images.forEach((img, index) => {
+  let pressTimer;
+
+  // Start timer on touch
+  img.addEventListener('touchstart', (e) => {
+    pressTimer = setTimeout(() => {
+      openLightbox(index);
+    }, 600); // hold for 600ms
+  });
+
+  // Cancel if released early
+  img.addEventListener('touchend', () => {
+    clearTimeout(pressTimer);
+  });
+
+  img.addEventListener('touchmove', () => {
+    clearTimeout(pressTimer); // cancel if finger moves
+  });
+
+  // Optional: desktop users still use double click
   img.addEventListener('dblclick', () => openLightbox(index));
 });
 
@@ -64,3 +83,4 @@ lightbox.addEventListener('click', function (e) {
     lightboxImg.src = '';
   }
 });
+
