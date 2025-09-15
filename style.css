@@ -352,8 +352,4 @@ body {
     transform: scale(1.0);
 }
 
-/* Mobile tap = .show-info class */
-.gallery-item.show-info .info {
-    opacity: 1;
-}
 

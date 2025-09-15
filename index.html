@@ -64,31 +64,5 @@
 </div>
 
 <script src="script.js"></script>
-<script>
-  // Double tap vs single tap handler
-  let lastTap = 0;
-
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    item.addEventListener('click', function (e) {
-      const currentTime = new Date().getTime();
-      const tapLength = currentTime - lastTap;
-
-      if (tapLength < 300 && tapLength > 0) {
-        // Double tap → trigger lightbox (let script.js handle it)
-        this.classList.remove('show-info'); // hide info if showing
-        const img = this.querySelector('img');
-        img.click(); // simulate direct click for lightbox
-      } else {
-        // Single tap → show info
-        e.preventDefault();
-        this.classList.toggle('show-info');
-        document.querySelectorAll('.gallery-item').forEach(other => {
-          if (other !== this) other.classList.remove('show-info');
-        });
-      }
-      lastTap = currentTime;
-    });
-  });
-</script>
 </body>
 </html>
