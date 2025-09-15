@@ -349,9 +349,5 @@ body {
     opacity: 1;
 }
 
-/* Mobile/Click toggle */
-.gallery-item.show-info .info {
-    opacity: 1;
-}
 
 

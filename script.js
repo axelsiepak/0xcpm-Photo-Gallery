@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     navLinks.classList.toggle("active");
   });
 });
-
+document.addEventListener("touchstart", function() {}, true);
 /*
 // Update root html class to set CSS colors
   const toggleDarkMode = () => {

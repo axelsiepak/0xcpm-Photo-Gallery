@@ -63,33 +63,6 @@
   <button class="next" id="next">&#10095;</button>
 </div>
 <script src="script.js"></script>
-<script>
-  // One click = info, second click = lightbox
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    let clickedOnce = false;
-
-    item.addEventListener('click', function (e) {
-      const img = this.querySelector('img');
-
-      if (!clickedOnce) {
-        e.preventDefault(); // block lightbox for now
-        this.classList.add('show-info');
-        // Hide info on others
-        document.querySelectorAll('.gallery-item').forEach(other => {
-          if (other !== this) other.classList.remove('show-info');
-        });
-        clickedOnce = true;
-
-        // Reset if no second click within 2 seconds
-        setTimeout(() => { clickedOnce = false; }, 2000);
-      } else {
-        // Second click → let lightbox open
-        this.classList.remove('show-info');
-        img.click(); // simulate direct click for lightbox
-        clickedOnce = false;
-      }
-    });
-  });
 <script src="script.js"></script>
 </body>
 </html>
