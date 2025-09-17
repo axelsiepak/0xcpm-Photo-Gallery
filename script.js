@@ -56,7 +56,7 @@ images.forEach((img, index) => {
       clearTimeout(clickTimeout);
       clickTimeout = setTimeout(() => {
         lastClickedIndex = null;
-      }, 2000);
+      }, 1000000);
     }
   });
 });
