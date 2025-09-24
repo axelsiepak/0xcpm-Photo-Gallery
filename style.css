@@ -17,7 +17,7 @@ body
     font-family: "Iosevka";
     src: url(extras/Iosevka.ttf);
 }
-div.credits { font-family: Iosevka; font-size: 80%; text-align: right; margin: 10px }
+div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 20px }
 
 /* Navbar styles */
 .navbar {
