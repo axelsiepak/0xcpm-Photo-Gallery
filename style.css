@@ -10,8 +10,8 @@ body
 }
 
 @font-face {
-    font-family: "Jersey";
-    src: url(extras/Jersey25-Regular.ttf);
+    font-family: "Jacquard";
+    src: url(extras/Jacquard24-Regular.ttf);
 }
 @font-face {
     font-family: "Iosevka";
@@ -41,7 +41,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
 .nav-links li a {
   text-decoration: none;
   color: white;
-  font-family: "Jersey";
+  font-family: "Jacquard";
   font-size: 50px;
 }
 
@@ -58,7 +58,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   height: 42px; /* Same as width */
   justify-content: center; /* Center the bars vertically */
   align-items: center; /* Center the bars horizontally */
-  background: transparent; /* Optional: background color for clarity */
+  background: black; /* Optional: background color for clarity */
 
 }
 
@@ -66,7 +66,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   display: block;
   height: 3px;
   width: 25px; /* Adjust width of the bars */
-  background: var(--color-text);
+  background: white;
   transition: all 0.3s ease-in-out;
 }
 
@@ -80,7 +80,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     left: 0;
     width: 180px; /* Set width */
     height: 100%; /* Full height */
-    background: var(--color-bg); /* Semi-transparent background */;
+    background: black; /* Semi-transparent background */;
     padding: 60px 20px 20px; /* Add padding to avoid overlap with menu icon */
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
     z-index: 20; /* Lower z-index compared to menu-icon */
