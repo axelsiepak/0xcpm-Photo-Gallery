@@ -19,6 +19,15 @@ body
 }
 div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 20px }
 
+
+@font-face {
+  font-family: 'Jacquard';
+  src: url('extras/Jacquard24-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+
+
 /* Navbar styles */
 .navbar {
   display: flex;
