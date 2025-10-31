@@ -133,7 +133,6 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* max 3 columns */
     gap: 20px;
-    padding-top:20px;
     padding-bottom: 20px;
     margin-left: 20px;
     margin-right: 20px;
