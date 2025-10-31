@@ -90,7 +90,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     width: 180px; /* Set width */
     height: 100%; /* Full height */
     background: black; /* Semi-transparent background */;
-    padding: 60px 20px 20px; /* Add padding to avoid overlap with menu icon */
+    padding: 45px 20px 20px; /* Add padding to avoid overlap with menu icon */
     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
     z-index: 20; /* Lower z-index compared to menu-icon */
     transform: translateX(-180px); /* Initially hidden */
