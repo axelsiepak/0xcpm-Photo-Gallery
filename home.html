@@ -94,15 +94,13 @@
   <button class="next" id="next">&#10095;</button>
 </div>
 
-
 <footer style="text-align:center; padding:1em 0; font-size:14px; color:#888;">
   <p>
-    total visits (past 14 days):
+    Total visits (past 14 days):
     <span id="visitor-count">loading...</span>
   </p>
   <script>
-    // Using CORS proxy for cross-domain fetch
-    fetch('https://api.allorigins.win/raw?url=https://0xdr6146.github.io/visitor_data.json&t=' + Date.now())
+    fetch('https://raw.githubusercontent.com/0xdr6146/0xdr6146.github.io/main/visitor_data.json?t=' + Date.now())
       .then(res => res.json())
       .then(data => {
         console.log('Visitor data:', data);
