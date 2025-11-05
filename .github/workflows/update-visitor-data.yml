@@ -2,7 +2,7 @@ name: Update Visitor Data
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # every 6 hours
+    - cron: "0 */6 * * *"   # runs every 6 hours
   workflow_dispatch:         # allows manual run
 
 jobs:
@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout repo
+      # 1. Checkout the repo
       - uses: actions/checkout@v4
 
-      # Fetch GitHub traffic
+      # 2. Fetch GitHub traffic
       - name: Fetch visitor stats
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
@@ -24,8 +24,8 @@ jobs:
             https://api.github.com/repos/$REPO/traffic/views \
             | jq '{count: .count, uniques: .uniques}' > visitor_data.json
 
-      # Commit & push JSON
-      - name: Commit and push JSON
+      # 3. Commit & push using PAT
+      - name: Commit & push JSON
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
@@ -34,4 +34,3 @@ jobs:
           git add visitor_data.json
           git commit -m "update visitor data" || echo "No changes to commit"
           git push https://x-access-token:$GH_PAT@github.com/0xdr6146/0xdr6146.github.io.git
-
