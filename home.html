@@ -97,7 +97,7 @@
 
 <footer style="text-align:center; padding:1em 0; font-size:14px; color:#888;">
   <p>
-    unique visitors (past 14 days):
+    total visits (past 14 days):
     <span id="visitor-count">loading...</span>
   </p>
   <script>
@@ -106,7 +106,7 @@
       .then(res => res.json())
       .then(data => {
         console.log('Visitor data:', data);
-        document.getElementById('visitor-count').textContent = data.uniques || '—';
+        document.getElementById('visitor-count').textContent = data.count || '—';
       })
       .catch(err => {
         console.error('Failed to load visitor data:', err);
