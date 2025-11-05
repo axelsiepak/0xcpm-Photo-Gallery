@@ -95,9 +95,25 @@
   <button class="next" id="next">&#10095;</button>
 </div>
 
-<!-- 
-<div class="credits">built with <a href="https://github.com/axelsiepak">axel siepak</a></div>
--->
+<footer style="text-align:center; padding:1em 0; font-size:0.9em; color:#888;">
+ 
+  <p>
+    unique visitors (past 14 days):
+    <span id="visitor-count">loading...</span>
+  </p>
+
+  <script>
+    fetch('https://yourusername.github.io/yourrepo/visitor_data.json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('visitor-count').textContent = data.uniques;
+      })
+      .catch(() => {
+        document.getElementById('visitor-count').textContent = '—';
+      });
+  </script>
+</footer>
+
 
 <script src="script.js"></script>
 </body>
