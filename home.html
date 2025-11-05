@@ -95,14 +95,15 @@
   <button class="next" id="next">&#10095;</button>
 </div>
 
+
 <footer style="text-align:center; padding:1em 0; font-size:0.9em; color:#888;">
   <p>
     unique visitors (past 14 days):
     <span id="visitor-count">loading...</span>
   </p>
   <script>
-    // Add timestamp to bypass cache
-    fetch('https://0xdr6146.github.io/visitor_data.json?t=' + Date.now())
+    // Use relative path - works if footer is on same site
+    fetch('/visitor_data.json?t=' + Date.now())
       .then(res => {
         console.log('Response status:', res.status);
         return res.json();
@@ -117,6 +118,7 @@
       });
   </script>
 </footer>
+
 
 <script src="script.js"></script>
 </body>
