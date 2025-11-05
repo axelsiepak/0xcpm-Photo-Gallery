@@ -96,24 +96,27 @@
 </div>
 
 <footer style="text-align:center; padding:1em 0; font-size:0.9em; color:#888;">
- 
   <p>
     unique visitors (past 14 days):
     <span id="visitor-count">loading...</span>
   </p>
-
   <script>
-    fetch('https://yourusername.github.io/yourrepo/visitor_data.json')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('visitor-count').textContent = data.uniques;
+    // Add timestamp to bypass cache
+    fetch('https://0xdr6146.github.io/visitor_data.json?t=' + Date.now())
+      .then(res => {
+        console.log('Response status:', res.status);
+        return res.json();
       })
-      .catch(() => {
+      .then(data => {
+        console.log('Visitor data:', data);
+        document.getElementById('visitor-count').textContent = data.uniques || '—';
+      })
+      .catch(err => {
+        console.error('Failed to load visitor data:', err);
         document.getElementById('visitor-count').textContent = '—';
       });
   </script>
 </footer>
-
 
 <script src="script.js"></script>
 </body>
