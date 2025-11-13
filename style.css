@@ -195,7 +195,6 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .lightbox .close {
     position: absolute;
@@ -263,3 +262,4 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
 .gallery-item:hover .info {
     opacity: 1;
 }
+
