@@ -224,8 +224,8 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     margin-top: -22px;
     color: white;
     font-weight: bold;
-    font-size: 30px;
-    transition: 0.3s;
+    font-size: 40px;
+    transition: 0s;
     user-select: none;
     border: none;
     background: none;
