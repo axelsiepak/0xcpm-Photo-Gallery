@@ -17,6 +17,12 @@ const nextBtn = document.getElementById('next');
 let currentIndex;
 const images = Array.from(gallery.querySelectorAll('img'));
 
+// Touch swipe variables
+let touchStartX = 0;
+let touchEndX = 0;
+let touchStartY = 0;
+let touchEndY = 0;
+
 // Track click state for each image
 let lastClickedIndex = null;
 let clickTimeout = null;
@@ -32,13 +38,37 @@ function closeLightbox() {
 }
 
 function showPrev() {
-  currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1;
-  lightboxImg.src = images[currentIndex].src;
+  // Add slide-out animation
+  lightboxImg.style.opacity = '0';
+  lightboxImg.style.transform = 'translate(-50%, -50%) translateX(100px)';
+  
+  setTimeout(() => {
+    currentIndex = (currentIndex > 0) ? currentIndex - 1 : images.length - 1;
+    lightboxImg.src = images[currentIndex].src;
+    lightboxImg.style.transform = 'translate(-50%, -50%) translateX(-100px)';
+    
+    setTimeout(() => {
+      lightboxImg.style.opacity = '1';
+      lightboxImg.style.transform = 'translate(-50%, -50%) translateX(0)';
+    }, 50);
+  }, 200);
 }
 
 function showNext() {
-  currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0;
-  lightboxImg.src = images[currentIndex].src;
+  // Add slide-out animation
+  lightboxImg.style.opacity = '0';
+  lightboxImg.style.transform = 'translate(-50%, -50%) translateX(-100px)';
+  
+  setTimeout(() => {
+    currentIndex = (currentIndex < images.length - 1) ? currentIndex + 1 : 0;
+    lightboxImg.src = images[currentIndex].src;
+    lightboxImg.style.transform = 'translate(-50%, -50%) translateX(100px)';
+    
+    setTimeout(() => {
+      lightboxImg.style.opacity = '1';
+      lightboxImg.style.transform = 'translate(-50%, -50%) translateX(0)';
+    }, 50);
+  }, 200);
 }
 
 images.forEach((img, index) => {
@@ -79,3 +109,32 @@ lightbox.addEventListener('click', (e) => {
     lightboxImg.src = '';
   }
 });
+
+// Touch swipe handlers
+lightbox.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, false);
+
+lightbox.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  touchEndY = e.changedTouches[0].screenY;
+  handleSwipe();
+}, false);
+
+function handleSwipe() {
+  const swipeThreshold = 50; // Minimum distance for a swipe
+  const horizontalSwipe = touchEndX - touchStartX;
+  const verticalSwipe = Math.abs(touchEndY - touchStartY);
+  
+  // Only trigger if horizontal swipe is dominant
+  if (verticalSwipe < 100) {
+    if (horizontalSwipe > swipeThreshold) {
+      // Swipe right - show previous
+      showPrev();
+    } else if (horizontalSwipe < -swipeThreshold) {
+      // Swipe left - show next
+      showNext();
+    }
+  }
+}
