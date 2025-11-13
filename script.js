@@ -1,3 +1,22 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const menuIcon = document.getElementById("menu-icon");
+  const navLinks = document.getElementById("nav-links");
+
+  menuIcon.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+});
+
+const gallery = document.querySelector('.gallery');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.getElementById('close');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+
+let currentIndex;
+const images = Array.from(gallery.querySelectorAll('img'));
+
 // Track click state for each image
 let lastClickedIndex = null;
 let clickTimeout = null;
