@@ -33,7 +33,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-left: 35px;
+  margin-left: 20px;
   background: black;
   position: sticky;
   top: 0;
