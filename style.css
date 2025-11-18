@@ -33,7 +33,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-left: 10px;
+  margin-left: 35px;
   background: black;
   position: sticky;
   top: 0;
@@ -132,15 +132,21 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* max 3 columns */
-    gap: 20px;
+    gap: 35px;
     padding-bottom: 20px;
-    margin-left: 20px;
-    margin-right: 20px;
+    padding-top: 20px;
+    margin-left: 50px;
+    margin-right: 50px;
     
 }
 @media (max-width: 900px) {
     .gallery {
 	grid-template-columns: repeat(2, 1fr);
+ 	gap: 20px;
+    	padding-bottom: 20px;
+    	margin-left: 20px;
+    	margin-right: 20px;
+    
     }
 }
 
