@@ -133,7 +133,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   column-count: 3;              /* number of masonry columns */
   column-gap: 25px;             /* spacing between columns */
   margin: 20px 50px;
-  padding-top: 20px;
+  padding-top: 50px;
   padding-bottom: 20px;
 }
 
@@ -166,7 +166,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: #111;
   object-fit: cover;
   transition: transform 0.2s ease;
