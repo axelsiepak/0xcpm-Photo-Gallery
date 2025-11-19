@@ -133,6 +133,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   column-count: 3;              /* number of masonry columns */
   column-gap: 25px;             /* spacing between columns */
   margin: 20px 50px;
+  padding-top: 20px;
   padding-bottom: 20px;
 }
 
@@ -152,31 +153,24 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
 }
 
 .gallery-item {
-  display: inline-block;
+  display: inline-block;        /* necessary for column flow */
   width: 100%;
   margin: 0 0 25px;
   break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  -moz-column-break-inside: avoid;
   position: relative;
-  border-radius: 12px;
-  overflow: hidden;          /* this prevents blur from spilling outside the frame */
 }
 
 .gallery-item img {
   width: 100%;
   height: auto;
   display: block;
-
-  /* Blur only the image pixels */
-  filter: blur(10px);
-  opacity: 0.6;
-  transition: filter 0.5s ease, opacity 0.4s ease;
-  border-radius: inherit;
-}
-
-/* Unblur when fully loaded */
-.gallery-item img.loaded {
-  filter: blur(0);
-  opacity: 1;
+  border-radius: 12px;
+  background-color: #111;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+  cursor: pointer;
 }
 
 /* Lightbox styles (unchanged) */
