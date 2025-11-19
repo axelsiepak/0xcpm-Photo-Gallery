@@ -1,4 +1,4 @@
 
 ## Reporting a Vulnerability
-0xcpm@proton.me
-insta:@0xdr6146
+0xcpm[at]proton[dot]me
+insta:[at]dzmznt
