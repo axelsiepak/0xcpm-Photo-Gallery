@@ -158,7 +158,7 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   break-inside: avoid;
   position: relative;
   border-radius: 12px;
-  overflow: hidden;          /* ⬅️ KEY: This prevents blur from spilling outside the frame */
+  overflow: hidden;          /* this prevents blur from spilling outside the frame */
 }
 
 .gallery-item img {
