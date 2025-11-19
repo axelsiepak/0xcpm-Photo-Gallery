@@ -27,7 +27,34 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   font-display: swap;
 }
 
+  body {
+    margin: 0;
+    background: black;
+    color: #fff;
+      }
 
+  header {
+    background: black;
+    font-family: "Jacquard", cursive;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #333;
+  }
+
+  .menu {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 36px;
+    letter-spacing: 1px;
+  }
+
+  .menu a:hover {
+    color: #fff;
+  }
 
 /* Navbar styles */
 .navbar {
