@@ -133,18 +133,6 @@
 </div>
 
 
-<script>
-document.querySelectorAll('.gallery-item img').forEach(img => {
-  if (img.complete) {
-    img.classList.add('loaded');
-  } else {
-    img.addEventListener('load', () => {
-      img.classList.add('loaded');
-    });
-  }
-});
-</script>
-
 
 <footer style="text-align:center; padding:1em 0; font-size:14px; color:#888;">
   <p>

@@ -78,5 +78,20 @@ lightbox.addEventListener('click', (e) => {
     closeLightbox();
     lightboxImg.src = '';
   }
+
 });
+
+document.querySelectorAll('.gallery-item img').forEach(img => {
+  if (img.complete) {
+    img.classList.add('loaded');
+  } else {
+    img.addEventListener('load', () => {
+      img.classList.add('loaded');
+    });
+  }
+});
+
+
+
+
 
