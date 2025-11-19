@@ -27,11 +27,6 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
   font-display: swap;
 }
 
-  body {
-    margin: 0;
-    background: black;
-    color: #fff;
-      }
 
   header {
     background: black;
