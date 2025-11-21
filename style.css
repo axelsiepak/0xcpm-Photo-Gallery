@@ -47,9 +47,6 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     letter-spacing: 1px;
   }
 
-  .menu a:hover {
-    color: #fff;
-  }
 
 /* Navbar styles */
 .navbar {
