@@ -32,7 +32,10 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
     background: black;
     font-family: "Jersey", cursive;
     padding: 1rem 2rem;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid #ffffff;    
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
   }
 
   .menu {
