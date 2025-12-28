@@ -11,8 +11,8 @@ body
 }
 
 @font-face {
-    font-family: "Jersey";
-    src: url(extras/Jersey25-Regular.ttf);
+    font-family: "Jacquard";
+    src: url(extras/Jacquard24-Regular.ttf);
 }
 @font-face {
     font-family: "Iosevka";
@@ -22,15 +22,15 @@ div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 
 
 
 @font-face {
-  font-family: 'Jersey';
-  src: url('extras/Jersey25-Regular.ttf') format('truetype');
+  font-family: 'Jacquard';
+  src: url('extras/Jacquard24-Regular.ttf') format('truetype');
   font-display: swap;
 }
 
 
   header {
     background: black;
-    font-family: "Jersey", monospace;
+    font-family: "Jacquard", monospace;
     padding: 1rem 2rem;
     border-bottom: 1px solid #ffffff;    
     position: sticky;
