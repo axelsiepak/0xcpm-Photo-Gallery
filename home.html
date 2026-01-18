@@ -33,7 +33,6 @@
     <img src="files/21.webp" alt="lila">
     <div class="info">lila</div>
   </div>
-
  
   <div class="gallery-item">
     <img src="files/2077.webp" alt="petrol station">
@@ -59,11 +58,10 @@
     <img src="files/101.webp" alt="elisa">
     <div class="info">elisa</div>
   </div>
-
   
   <div class="gallery-item">
-    <img src="files/k.jpg" alt="kassius">
-    <div class="info">kassius</div>
+    <img src="files/th.webp" alt="thorence">
+    <div class="info">thorence</div>
   </div>
    
   <div class="gallery-item">
@@ -127,26 +125,6 @@
   <button class="next" id="next">⇁</button>
 </div>
 
-
-
-<footer style="text-align:center; padding:1em 0; font-size:14px; color:#888;">
-  <p>
-    total views (past 14 days):
-    <span id="visitor-count">loading...</span>
-  </p>
-  <script>
-    fetch('https://raw.githubusercontent.com/0xdr6146/0xdr6146.github.io/main/visitor_data.json?t=' + Date.now())
-      .then(res => res.json())
-      .then(data => {
-        console.log('Visitor data:', data);
-        document.getElementById('visitor-count').textContent = data.count || '—';
-      })
-      .catch(err => {
-        console.error('Failed to load visitor data:', err);
-        document.getElementById('visitor-count').textContent = '—';
-      });
-  </script>
-</footer>
 
 <script src="script.js"></script>
 </body>
