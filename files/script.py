@@ -1,50 +1,40 @@
 import cv2
-import numpy as np
 import mediapipe as mp
+import numpy as np
 
-# Load image and get dimensions
-image_path = '24.jpg'
-image = cv2.imread(image_path)
-height, width = image.shape[:2]
+# Initialize MediaPipe pose
+mp_drawing = mp.solutions.drawing_utils
+mp_pose = mp.solutions.pose
 
-# Create blank black canvas
-blank_image = np.zeros((height, width, 3), dtype=np.uint8)
+def detect_body_landmarks(image):
+    # Convert the image to RGB
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-# Initialize MediaPipe FaceMesh
-mp_face_mesh = mp.solutions.face_mesh
-face_mesh = mp_face_mesh.FaceMesh(static_image_mode=True, max_num_faces=1)
+    # Make detection
+    with mp_pose.Pose(min_detection_confidence=0.5, min_tracking_confidence=0.5) as pose:
+        results = pose.process(image_rgb)
 
-# Process image
-image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-results = face_mesh.process(image_rgb)
+    return results.pose_landmarks
 
-# Use MediaPipe's full tesselation connections
-full_connections = mp_face_mesh.FACEMESH_TESSELATION
+# Read the input image file
+image_file = "th.webp" # Change this to the path of your image file
+image = cv2.imread(image_file)
 
-# Select a meaningful subset of 224 landmark indices
-selected_indices = list(range(0, 448, 2))[:224]
-selected_set = set(selected_indices)
+# Detect body landmarks
+pose_landmarks = detect_body_landmarks(image)
 
-# Filter connections to only include those between selected points
-filtered_connections = [
-    (start, end) for start, end in full_connections
-    if start in selected_set and end in selected_set
-]
+# Create a blank white image
+height, width = 480, 640  # You can change the dimensions as needed
+blank_image = np.ones((height, width, 3), dtype=np.uint8) * 255
 
-# Draw mesh on black canvas
-if results.multi_face_landmarks:
-    for face_landmarks in results.multi_face_landmarks:
-        for idx in selected_indices:
-            x = int(face_landmarks.landmark[idx].x * width)
-            y = int(face_landmarks.landmark[idx].y * height)
-            cv2.circle(blank_image, (x, y), 1, (0, 255, 0), -1)
+# Draw landmarks on the blank image if landmarks were detected
+if pose_landmarks:
+    mp_drawing.draw_landmarks(blank_image, pose_landmarks, mp_pose.POSE_CONNECTIONS)
 
-        for start_idx, end_idx in filtered_connections:
-            x1 = int(face_landmarks.landmark[start_idx].x * width)
-            y1 = int(face_landmarks.landmark[start_idx].y * height)
-            x2 = int(face_landmarks.landmark[end_idx].x * width)
-            y2 = int(face_landmarks.landmark[end_idx].y * height)
-            cv2.line(blank_image, (x1, y1), (x2, y2), (255, 0, 0), 1)
+# Save the output image
+cv2.imwrite('/home/corpse.png', blank_image)
 
-# Save to file
-cv2.imwrite('facemesh_black.png', blank_image)
+# Display the output image (uncomment if needed)
+# cv2.imshow('Body Landmarks', blank_image)
+# cv2.waitKey(0)
+# cv2.destroyAllWindows()
