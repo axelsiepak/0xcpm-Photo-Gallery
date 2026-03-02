@@ -14,7 +14,7 @@
   cyan:             #2aa198
   green:            #859900
 ─────────────────────────────── */
-
+.gallery-item:hover .item-overlay { opacity: 1; }
 body {
   padding-bottom: 0;
   padding-top: 0;
@@ -275,7 +275,7 @@ header {
   gap: 0.5rem;
   border-radius: 0 0 10px 10px;
 }
-.gallery-item:hover .item-overlay { opacity: 1; }
+
 
 .item-meta { flex: 1; min-width: 0; }
 

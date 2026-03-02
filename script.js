@@ -50,38 +50,17 @@ for (var i = 0; i < items.length; i++) {
     div.appendChild(img);
     div.appendChild(overlay);
 
-    // Flag set on touchstart so click handler knows it's a real touch
-    var lastWasTouch = false;
-    div.addEventListener('touchstart', function() {
-      lastWasTouch = true;
-    }, { passive: true });
-
     div.addEventListener('click', function(e) {
-      // Always let buy-btn through to its href
       if (e.target.closest('.buy-btn')) return;
-
-      if (lastWasTouch) {
-        lastWasTouch = false;
-        e.preventDefault(); // prevent any ghost click weirdness
-
-        if (div.classList.contains('tapped')) {
-          // Already showing overlay — open lightbox
-          div.classList.remove('tapped');
-          activeTapItem = null;
-          currentIdx = index;
-          openLightbox();
-        } else {
-          // Show overlay
-          if (activeTapItem && activeTapItem !== div) {
-            activeTapItem.classList.remove('tapped');
-          }
-          div.classList.add('tapped');
-          activeTapItem = div;
-        }
-      } else {
-        // Desktop — open lightbox directly
+      if (div.classList.contains('tapped')) {
+        div.classList.remove('tapped');
+        activeTapItem = null;
         currentIdx = index;
         openLightbox();
+      } else {
+        if (activeTapItem) activeTapItem.classList.remove('tapped');
+        div.classList.add('tapped');
+        activeTapItem = div;
       }
     });
 
@@ -89,13 +68,6 @@ for (var i = 0; i < items.length; i++) {
   })(items[i], i);
 }
 
-// Tap outside dismisses active overlay
-document.addEventListener('touchstart', function(e) {
-  if (activeTapItem && !activeTapItem.contains(e.target)) {
-    activeTapItem.classList.remove('tapped');
-    activeTapItem = null;
-  }
-}, { passive: true });
 
 // ── LIGHTBOX ───────────────────────────────────────────────────────────────
 var lightbox = document.getElementById('lightbox');

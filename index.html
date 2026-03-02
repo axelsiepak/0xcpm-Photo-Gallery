@@ -84,6 +84,7 @@ var items = [
 
 var currentIdx = 0;
 var gallery = document.getElementById('gallery');
+var activeTapItem = null;
 
 for (var i = 0; i < items.length; i++) {
   (function(item, index) {
@@ -110,15 +111,23 @@ for (var i = 0; i < items.length; i++) {
         '<div class="item-price">' + priceHtml + '</div>' +
         badgeHtml +
       '</div>' +
-      '<a class="buy-btn" href="' + item.stripe + '">buy</a>';
+      '<a class="buy-btn" href="' + item.stripe + '">buy &mdash; &pound;' + item.price + '</a>';
 
     div.appendChild(img);
     div.appendChild(overlay);
 
     div.addEventListener('click', function(e) {
       if (e.target.closest('.buy-btn')) return;
-      currentIdx = index;
-      openLightbox();
+      if (div.classList.contains('tapped')) {
+        div.classList.remove('tapped');
+        activeTapItem = null;
+        currentIdx = index;
+        openLightbox();
+      } else {
+        if (activeTapItem) activeTapItem.classList.remove('tapped');
+        div.classList.add('tapped');
+        activeTapItem = div;
+      }
     });
 
     gallery.appendChild(div);
@@ -131,11 +140,26 @@ function openLightbox() {
   var btn = document.getElementById('lightboxBuy');
   btn.textContent = 'buy \u2014 \u00a3' + item.price;
   btn.onclick = function() { window.location.href = item.stripe; };
-  document.getElementById('lightbox').style.display = 'flex';
+  var lightbox = document.getElementById('lightbox');
+  lightbox.style.opacity = 0;
+  lightbox.style.display = 'flex';
+  requestAnimationFrame(function() {
+    lightbox.style.transition = 'opacity 0.25s';
+    lightbox.style.opacity = 1;
+  });
 }
 
-document.getElementById('lightboxClose').addEventListener('click', function() {
-  document.getElementById('lightbox').style.display = 'none';
+function closeLightbox() {
+  var lightbox = document.getElementById('lightbox');
+  lightbox.style.transition = 'opacity 0.25s';
+  lightbox.style.opacity = 0;
+  setTimeout(function() { lightbox.style.display = 'none'; }, 250);
+}
+
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (!document.querySelector('.lightbox-content').contains(e.target)) closeLightbox();
 });
 
 document.getElementById('lightboxPrev').addEventListener('click', function() {
@@ -150,7 +174,7 @@ document.getElementById('lightboxNext').addEventListener('click', function() {
 
 document.addEventListener('keydown', function(e) {
   if (document.getElementById('lightbox').style.display !== 'flex') return;
-  if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+  if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowLeft')  { currentIdx = (currentIdx - 1 + items.length) % items.length; openLightbox(); }
   if (e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % items.length; openLightbox(); }
 });

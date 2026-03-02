@@ -17,6 +17,7 @@ var items = [
 
 var currentIdx = 0;
 var gallery = document.getElementById('gallery');
+var activeTapItem = null;
 
 // ── BUILD GALLERY ──────────────────────────────────────────────────────────
 for (var i = 0; i < items.length; i++) {
@@ -51,13 +52,22 @@ for (var i = 0; i < items.length; i++) {
 
     div.addEventListener('click', function(e) {
       if (e.target.closest('.buy-btn')) return;
-      currentIdx = index;
-      openLightbox();
+      if (div.classList.contains('tapped')) {
+        div.classList.remove('tapped');
+        activeTapItem = null;
+        currentIdx = index;
+        openLightbox();
+      } else {
+        if (activeTapItem) activeTapItem.classList.remove('tapped');
+        div.classList.add('tapped');
+        activeTapItem = div;
+      }
     });
 
     gallery.appendChild(div);
   })(items[i], i);
 }
+
 
 // ── LIGHTBOX ───────────────────────────────────────────────────────────────
 var lightbox = document.getElementById('lightbox');
