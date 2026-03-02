@@ -17,11 +17,6 @@ var items = [
 
 var currentIdx = 0;
 var gallery = document.getElementById('gallery');
-
-// Detect touch device
-var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-
-// Track which item is currently "tapped" open on mobile
 var activeTapItem = null;
 
 // ── BUILD GALLERY ──────────────────────────────────────────────────────────
@@ -55,26 +50,36 @@ for (var i = 0; i < items.length; i++) {
     div.appendChild(img);
     div.appendChild(overlay);
 
+    // Flag set on touchstart so click handler knows it's a real touch
+    var lastWasTouch = false;
+    div.addEventListener('touchstart', function() {
+      lastWasTouch = true;
+    }, { passive: true });
+
     div.addEventListener('click', function(e) {
-      // Always let buy-btn clicks through
+      // Always let buy-btn through to its href
       if (e.target.closest('.buy-btn')) return;
 
-      if (isTouchDevice) {
-        // First tap: reveal overlay. Second tap: open lightbox.
-        if (activeTapItem === div) {
-          // Already revealed — open lightbox
-          activeTapItem = null;
+      if (lastWasTouch) {
+        lastWasTouch = false;
+        e.preventDefault(); // prevent any ghost click weirdness
+
+        if (div.classList.contains('tapped')) {
+          // Already showing overlay — open lightbox
           div.classList.remove('tapped');
+          activeTapItem = null;
           currentIdx = index;
           openLightbox();
         } else {
-          // Reveal overlay on this item, hide any other
-          if (activeTapItem) activeTapItem.classList.remove('tapped');
-          activeTapItem = div;
+          // Show overlay
+          if (activeTapItem && activeTapItem !== div) {
+            activeTapItem.classList.remove('tapped');
+          }
           div.classList.add('tapped');
+          activeTapItem = div;
         }
       } else {
-        // Desktop: open lightbox directly
+        // Desktop — open lightbox directly
         currentIdx = index;
         openLightbox();
       }
@@ -84,14 +89,13 @@ for (var i = 0; i < items.length; i++) {
   })(items[i], i);
 }
 
-// Tap anywhere outside a tapped item to dismiss it
-document.addEventListener('click', function(e) {
-  if (!isTouchDevice) return;
+// Tap outside dismisses active overlay
+document.addEventListener('touchstart', function(e) {
   if (activeTapItem && !activeTapItem.contains(e.target)) {
     activeTapItem.classList.remove('tapped');
     activeTapItem = null;
   }
-});
+}, { passive: true });
 
 // ── LIGHTBOX ───────────────────────────────────────────────────────────────
 var lightbox = document.getElementById('lightbox');
