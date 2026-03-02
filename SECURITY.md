@@ -1,4 +1,4 @@
-
 ## Reporting a Vulnerability
-0xcpm [at] proton [dot] me
 
+0xcpm@proton.me
+arboks@outlook.com
