@@ -2,34 +2,167 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
-  <meta http-equiv="refresh" content="2;url=home.html">
+  <title>refalo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=0.6, user-scalable=no">
   <link rel="icon" href="extras/favicon.svg" type="image/x-icon">
-
-  <title>index</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #000000; /* Light gray background */
-    }
-    img {
-      max-width: 150px;
-      height: auto;
-    }
-  </style>
-<link rel="preload" as="image" href="files/21.webp">
-<link rel="preload" as="image" href="files/l.webp">
-<link rel="preload" as="image" href="files/24.jpg">
-<link rel="preload" as="image" href="files/832.webp">
-<link rel="preload" as="image" href="files/99.webp">
-<link rel="preload" as="image" href="files/27.webp">
-<link rel="preload" as="image" href="files/57.webp">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <img src="eth.gif" alt="eth">
+
+<header>
+  <nav class="menu">
+    <a href="#">home</a>
+    <a href="#about" id="aboutLink">about</a>
+    <a href="#contact" id="contactLink">contact</a>
+  </nav>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&#x2715;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <button class="prev" id="lightboxPrev">↼</button>
+    <button class="next" id="lightboxNext">⇁</button>
+    <button class="lightbox-buy" id="lightboxBuy">buy</button>
+  </div>
+</div>
+
+<hr class="section-divider">
+<section id="about">
+  <p class="section-label">about</p>
+  <div class="text-section">
+    <div class="text-block">
+      <p class="text-heading">education</p>
+      <p class="text-body">photography, university of the arts london (lcc)</p>
+    </div>
+    <hr class="text-hr">
+    <div class="text-block">
+      <p class="text-heading">group shows</p>
+      <p class="text-body">staffordshire st. studios SE15 5TJ &ensp;&mdash;&ensp; 2023</p>
+      <p class="text-body">copeland gallery SE15 3SN &ensp;&mdash;&ensp; 2022</p>
+      <p class="text-body">atelier bleu 93170 &ensp;&mdash;&ensp; 2021</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+<section id="contact">
+  <p class="section-label">contact</p>
+  <div class="text-section">
+    <div class="text-block">
+      <p class="text-body"><a href="mailto:0xcpm@proton.me" class="contact-link">0xcpm@proton.me</a></p>
+      <p class="text-body">london &mdash; paris</p>
+      <p class="text-body">insta : <a href="https://www.instagram.com/dzmznt" target="_blank" class="contact-link contact-insta">dzmznt</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; 2026 CH</span>
+  <span></span>
+</footer>
+
+<script>
+var items = [
+  { img:'files/21.webp',   name:'lila',           price:10, original:null, badge:null, stripe:'https://buy.stripe.com/cNidR874T9FWgav0xxgIo0z' },
+  { img:'files/2077.webp', name:'petrol station', price:15, original:null, badge:null, stripe:'https://buy.stripe.com/eVqcN4cpdcS89M73JJgIo0y' },
+  { img:'files/l.webp',    name:'laika',          price:10, original:null, badge:null, stripe:'https://buy.stripe.com/dRmcN4gFt9FWaQb5RRgIo0B' },
+  { img:'files/991.webp',  name:'irene',          price:15, original:null, badge:null, stripe:'https://buy.stripe.com/7sYcN4cpd05mf6r943gIo0s' },
+  { img:'files/305.webp',  name:'rumi 125',       price:10, original:null, badge:null, stripe:'https://buy.stripe.com/aFa5kC3SH9FW9M7dkjgIo0t' },
+  { img:'files/th.webp',   name:'thorence',       price:10, original:null, badge:null, stripe:'https://buy.stripe.com/4gM9AS2OD6tK2jF7ZZgIo0p' },
+  { img:'files/28.webp',   name:'amodeus',        price:10, original:null, badge:null, stripe:'https://buy.stripe.com/eVq28q74TbO4f6r2FFgIo0A' },
+  { img:'files/15.webp',   name:'norway',         price:10, original:null, badge:null, stripe:'https://buy.stripe.com/4gM6oG88X4lC8I3gwvgIo0w' },
+  { img:'files/57.webp',   name:'anastassia',     price:15, original:null, badge:null, stripe:'https://buy.stripe.com/cNi28qcpd5pG7DZ2FFgIo0r' },
+  { img:'files/a.webp',    name:'lisa',           price:10, original:null, badge:null, stripe:'https://buy.stripe.com/14A5kC88X7xO4rN0xxgIo0n' },
+  { img:'files/2001.webp', name:'elisa',          price:10, original:null, badge:null, stripe:'https://buy.stripe.com/4gM8wOfBp3hy1fBdkjgIo0u' },
+  { img:'files/8.webp',    name:'tenerife',       price:10, original:null, badge:null, stripe:'https://buy.stripe.com/fZucN4cpd7xO9M7bcbgIo0o' },
+  { img:'files/2016.webp', name:'iceland',        price:10, original:null, badge:null, stripe:'https://buy.stripe.com/14A8wOah5dWc4rN4NNgIo0C' },
+  { img:'files/e.webp',    name:'eliah',          price:10, original:null, badge:null, stripe:'https://buy.stripe.com/28E14m3SHcS8aQbfsrgIo0q' }
+];
+
+var currentIdx = 0;
+var gallery = document.getElementById('gallery');
+
+for (var i = 0; i < items.length; i++) {
+  (function(item, index) {
+    var div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.setAttribute('data-i', index);
+
+    var priceHtml = item.original
+      ? '<span class="original">&pound;' + item.original + '</span> &pound;' + item.price
+      : '&pound;' + item.price;
+
+    var badgeHtml = item.badge ? '<span class="item-badge">' + item.badge + '</span>' : '';
+
+    var img = document.createElement('img');
+    img.src = item.img;
+    img.alt = item.name;
+    img.loading = 'lazy';
+
+    var overlay = document.createElement('div');
+    overlay.className = 'item-overlay';
+    overlay.innerHTML =
+      '<div class="item-meta">' +
+        '<div class="item-name">' + item.name + '</div>' +
+        '<div class="item-price">' + priceHtml + '</div>' +
+        badgeHtml +
+      '</div>' +
+      '<a class="buy-btn" href="' + item.stripe + '">buy</a>';
+
+    div.appendChild(img);
+    div.appendChild(overlay);
+
+    div.addEventListener('click', function(e) {
+      if (e.target.closest('.buy-btn')) return;
+      currentIdx = index;
+      openLightbox();
+    });
+
+    gallery.appendChild(div);
+  })(items[i], i);
+}
+
+function openLightbox() {
+  var item = items[currentIdx];
+  document.getElementById('lightboxImg').src = item.img;
+  var btn = document.getElementById('lightboxBuy');
+  btn.textContent = 'buy \u2014 \u00a3' + item.price;
+  btn.onclick = function() { window.location.href = item.stripe; };
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+document.getElementById('lightboxClose').addEventListener('click', function() {
+  document.getElementById('lightbox').style.display = 'none';
+});
+
+document.getElementById('lightboxPrev').addEventListener('click', function() {
+  currentIdx = (currentIdx - 1 + items.length) % items.length;
+  openLightbox();
+});
+
+document.getElementById('lightboxNext').addEventListener('click', function() {
+  currentIdx = (currentIdx + 1) % items.length;
+  openLightbox();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('lightbox').style.display !== 'flex') return;
+  if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+  if (e.key === 'ArrowLeft')  { currentIdx = (currentIdx - 1 + items.length) % items.length; openLightbox(); }
+  if (e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % items.length; openLightbox(); }
+});
+
+document.getElementById('aboutLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('contactLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
 </body>
 </html>
