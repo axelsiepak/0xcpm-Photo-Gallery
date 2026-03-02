@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 /* ── SOLARIZED LIGHT PALETTE ──
   base3  (bg):      #fdf6e3
   base2  (bg alt):  #eee8d5
@@ -21,7 +22,7 @@ body {
   height: 100vh;
   background: #fdf6e3;
   color: #657b83;
-  font-family: "Iosevka";
+  font-family: "Ubuntu Mono", monospace;
 }
 
 @font-face {
@@ -34,13 +35,8 @@ body {
   src: url('extras/Jersey25-Regular.ttf') format('truetype');
   font-display: swap;
 }
-@font-face {
-  font-family: "Iosevka";
-  src: url('extras/Iosevka.ttf') format('truetype');
-  font-display: swap;
-}
 
-div.credits { font-family: Iosevka; font-size: 100%; text-align: right; margin: 20px; }
+div.credits { font-family: "Ubuntu Mono", monospace; font-size: 100%; text-align: right; margin: 20px; }
 
 header {
   background: #eee8d5;
@@ -67,7 +63,7 @@ header {
 .menu a:hover { color: #268bd2; }
 
 .monospace-text {
-  font-family: Iosevka;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 22px;
   white-space: pre-wrap;
 }
@@ -280,7 +276,7 @@ header {
 .item-meta { flex: 1; min-width: 0; }
 
 .item-name {
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 13px;
   color: #fdf6e3;
   white-space: nowrap;
@@ -289,7 +285,7 @@ header {
 }
 
 .item-price {
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 12px;
   color: #eee8d5;
   margin-top: 2px;
@@ -302,7 +298,7 @@ header {
 
 .item-badge {
   display: inline-block;
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 10px;
   text-transform: uppercase;
   background: #fdf6e3;
@@ -315,7 +311,7 @@ header {
   flex-shrink: 0;
   background: #fdf6e3;
   color: #586e75;
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -338,7 +334,7 @@ header {
   background: #586e75;
   border: none;
   color: #fdf6e3;
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 13px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -353,7 +349,7 @@ header {
 .text-section { padding: 40px 50px 60px; max-width: 700px; }
 
 .text-heading {
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -362,7 +358,7 @@ header {
 }
 
 .text-body {
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 22px;
   color: #586e75;
   line-height: 1.7;
@@ -373,7 +369,7 @@ header {
 .section-divider { border: none; border-top: 1px solid #eee8d5; margin: 0 50px; }
 
 .section-label {
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -398,7 +394,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "Iosevka", monospace;
+  font-family: "Ubuntu Mono", monospace;
   font-size: 12px;
   color: #93a1a1;
 }

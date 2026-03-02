@@ -1,20 +1,3 @@
-var items = [
-  { img:'files/21.webp',   name:'lila',           price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/aFaaEWfBp19q5vR5RRgIo02' },
-  { img:'files/2077.webp', name:'petrol station', price:50,  original:null, badge:'limited', stripe:'https://buy.stripe.com/7sYaEWcpd6tK6zVa87gIo04' },
-  { img:'files/l.webp',    name:'laika',          price:25,  original:90,   badge:'sale',    stripe:'https://buy.stripe.com/4gM7sK74TbO4gavcgfgIo05' },
-  { img:'files/991.webp',  name:'irene',          price:50,  original:null, badge:null,      stripe:'https://buy.stripe.com/bJe5kCdth4lCbUf5RRgIo06' },
-  { img:'files/305.webp',  name:'rumi 125',       price:25,  original:null, badge:'limited', stripe:'https://buy.stripe.com/5kQcN4ah5aK0f6r0xxgIo07' },
-  { img:'files/th.webp',   name:'thorence',       price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/8x214mgFt7xO1fB0xxgIo08' },
-  { img:'files/28.webp',   name:'amodeus',        price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/eVq14mbl9dWc7DZcgfgIo09' },
-  { img:'files/15.webp',   name:'norway',         price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/4gM9ASbl9f0g1fB6VVgIo0a' },
-  { img:'files/57.webp',   name:'anastassia',     price:50,  original:null, badge:null,      stripe:'https://buy.stripe.com/7sY5kC88XaK0gav0xxgIo0i' },
-  { img:'files/a.webp',    name:'lisa',           price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/00w28q74Tf0gf6ra87gIo0d' },
-  { img:'files/2001.webp', name:'elisa',          price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/9B66oGgFt8BS7DZ7ZZgIo0c' },
-  { img:'files/8.webp',    name:'tenerife',       price:25,  original:70,   badge:'sale',    stripe:'https://buy.stripe.com/fZu4gygFtg4k2jF6VVgIo0g' },
-  { img:'files/2016.webp', name:'iceland',        price:25,  original:null, badge:null,      stripe:'https://buy.stripe.com/14AaEW4WL8BS4rNcgfgIo0h' },
-  { img:'files/e.webp',    name:'eliah',          price:25,  original:null, badge:'limited', stripe:'https://buy.stripe.com/5kQaEW1Kz9FW7DZ7ZZgIo0b' }
-];
-
 var currentIdx = 0;
 var gallery = document.getElementById('gallery');
 var activeTapItem = null;
