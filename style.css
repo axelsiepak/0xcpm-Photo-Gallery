@@ -402,3 +402,13 @@ header {
   font-size: 12px;
   color: #93a1a1;
 }
+/* Mobile tap-to-reveal overlay */
+@media (hover: none) {
+  .gallery-item .item-overlay {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .gallery-item.tapped .item-overlay {
+    opacity: 1;
+  }
+}

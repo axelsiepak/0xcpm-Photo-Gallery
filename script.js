@@ -18,6 +18,12 @@ var items = [
 var currentIdx = 0;
 var gallery = document.getElementById('gallery');
 
+// Detect touch device
+var isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+// Track which item is currently "tapped" open on mobile
+var activeTapItem = null;
+
 // ── BUILD GALLERY ──────────────────────────────────────────────────────────
 for (var i = 0; i < items.length; i++) {
   (function(item, index) {
@@ -50,14 +56,42 @@ for (var i = 0; i < items.length; i++) {
     div.appendChild(overlay);
 
     div.addEventListener('click', function(e) {
+      // Always let buy-btn clicks through
       if (e.target.closest('.buy-btn')) return;
-      currentIdx = index;
-      openLightbox();
+
+      if (isTouchDevice) {
+        // First tap: reveal overlay. Second tap: open lightbox.
+        if (activeTapItem === div) {
+          // Already revealed — open lightbox
+          activeTapItem = null;
+          div.classList.remove('tapped');
+          currentIdx = index;
+          openLightbox();
+        } else {
+          // Reveal overlay on this item, hide any other
+          if (activeTapItem) activeTapItem.classList.remove('tapped');
+          activeTapItem = div;
+          div.classList.add('tapped');
+        }
+      } else {
+        // Desktop: open lightbox directly
+        currentIdx = index;
+        openLightbox();
+      }
     });
 
     gallery.appendChild(div);
   })(items[i], i);
 }
+
+// Tap anywhere outside a tapped item to dismiss it
+document.addEventListener('click', function(e) {
+  if (!isTouchDevice) return;
+  if (activeTapItem && !activeTapItem.contains(e.target)) {
+    activeTapItem.classList.remove('tapped');
+    activeTapItem = null;
+  }
+});
 
 // ── LIGHTBOX ───────────────────────────────────────────────────────────────
 var lightbox = document.getElementById('lightbox');
